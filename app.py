@@ -12,7 +12,7 @@ from openpyxl import Workbook
 BASE = Path(__file__).parent
 TZ = ZoneInfo("Europe/Kaliningrad")
 CONSENT_VERSION = "2026-10-27-v1"
-CARS = json.loads((BASE / "cars.json").read_text())
+CARS = json.loads((BASE / "cars.json").read_text(encoding="utf-8"))
 CAR_MAP = {c["id"]: c for c in CARS}
 
 def now():
@@ -316,6 +316,8 @@ def create_app(config=None):
             expire_holds(conn)
             result = conn.execute("DELETE FROM bookings WHERE (status IN ('expired','cancelled') AND created < ?) OR (status='hold' AND expires < ?)",(cutoff,cutoff))
         print(f"Deleted {result.rowcount} expired/cancelled records. Review submitted/confirmed records separately.")
+    from railway_webhook import register_webhook
+    register_webhook(app)
     return app
 
 if __name__ == "__main__":
