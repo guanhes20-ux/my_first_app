@@ -23,6 +23,7 @@ def create_environment(root):
         f"APP_SECRET={secrets.token_urlsafe(48)}\n"
         f"DATA_KEY={Fernet.generate_key().decode()}\n"
         f"ADMIN_PASSWORD={secrets.token_urlsafe(24)}\n"
+        f"STUDY_ADMIN_PASSWORD={secrets.token_urlsafe(32)}\n"
         "PUBLIC_URL=http://localhost:8000\n"
         "BOT_USERNAME=Renta_Car_777_bot\n"
         "TELEGRAM_BOT_TOKEN=\nDATA_DIR=data\nDEMO_MODE=true\n"
@@ -63,7 +64,8 @@ def serve(bot=False):
             raise RuntimeError("Port 8000 is busy. Stop the existing server and retry.") from exc
     print("Site: http://localhost:8000", flush=True)
     print("Admin: http://localhost:8000/admin", flush=True)
-    print("Admin password: ADMIN_PASSWORD in the local .env file.", flush=True)
+    password_variable = "ADMIN_PASSWORD" if os.environ.get("STUDY_DEMO", "true").lower() == "false" else "STUDY_ADMIN_PASSWORD"
+    print(f"Admin password: {password_variable} in the local .env file.", flush=True)
     print("Keep this window open. Press Ctrl+C to stop.", flush=True)
     threading.Thread(target=open_when_ready, daemon=True).start()
     return subprocess.call([sys.executable, str(ROOT / "app.py")], cwd=ROOT)

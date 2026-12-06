@@ -1,1 +1,17 @@
-{% extends "study_base.html" %}{% block content %}<main class="narrow"><div class="eyebrow">КАБИНЕТ · ПРОСМОТР</div><h1>Выберите профиль.</h1><p>Оба профиля показывают только вымышленные заявки. Регистрация и ввод пароля не требуются; изменения не сохраняются.</p><div class="study-accounts"><a class="button" href="/admin?demo_account=manager">Менеджер · просмотр ↗</a><a class="button" href="/admin?demo_account=observer">Наблюдатель · просмотр ↗</a></div></main>{% endblock %}
+{% extends "study_base.html" %}
+{% block title %}Вход в админ-панель · Рента{% endblock %}
+{% block content %}
+<main class="narrow">
+  <h1>Вход в админ-панель</h1>
+  {% if available %}
+  <form method="post" action="{{ url_for('accounts') }}">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <label>Пароль <input type="password" name="password" required autocomplete="current-password"></label>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <button class="button" type="submit">Войти</button>
+  </form>
+  {% else %}
+  <p>Вход в панель сейчас недоступен.</p>
+  {% endif %}
+</main>
+{% endblock %}

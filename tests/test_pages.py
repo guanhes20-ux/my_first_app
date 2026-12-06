@@ -23,4 +23,7 @@ def test_public_export_has_relative_assets_and_no_private_data():
     assert all("vin" not in car and "plate" not in car for car in cars)
     assert not list(OUT.rglob("*.sqlite*"))
     assert not list(OUT.rglob(".env"))
-    assert (OUT/"demo.html").exists() and (OUT/"privacy.html").exists()
+    assert (OUT/"privacy.html").exists()
+    assert 'href="https://voyadger.online/admin/login"' in html
+    assert not (OUT/"demo.html").exists()
+    assert not (OUT/"accounts.html").exists()

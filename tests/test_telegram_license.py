@@ -69,11 +69,11 @@ def test_failed_send_does_not_advance():
 
 
 def test_only_consent_page_mentions_education_and_owner_is_explicit_example():
-    app = create_app({"TESTING": True, "STUDY_DEMO": True})
+    app = create_app({"TESTING": True, "STUDY_DEMO": True, "STUDY_ADMIN_PASSWORD": ""})
     client = app.test_client()
     consent = client.get("/privacy").get_data(as_text=True)
     assert "Это учебный проект" in consent
-    for path in ["/", "/about", "/demo/application", "/admin/login", "/admin", "/not-found"]:
+    for path in ["/", "/about", "/demo/application", "/admin/login", "/not-found"]:
         response = client.get(path)
         html = response.get_data(as_text=True)
         assert "учеб" not in html.lower()
