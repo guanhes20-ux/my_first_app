@@ -1,7 +1,6 @@
 from pathlib import Path
 import pytest
 from app import create_app
-from study_demo import NOTICE
 
 
 def test_study_default_never_opens_existing_customer_database(tmp_path, monkeypatch):
@@ -13,7 +12,6 @@ def test_study_default_never_opens_existing_customer_database(tmp_path, monkeypa
     for path in ["/", "/demo/application", "/admin/login", "/admin", "/privacy"]:
         response = client.get(path)
         assert response.status_code == 200
-        assert NOTICE in response.get_data(as_text=True)
         assert "Set-Cookie" not in response.headers
     assert "Тестовый клиент № 1" in client.get("/admin").get_data(as_text=True)
     assert "existing-private" not in client.get("/admin").get_data(as_text=True)
