@@ -32,7 +32,7 @@ if (catalogData) {
     shown.forEach(car => {
       const card = document.createElement('article');
       card.className = 'car-card';
-      card.innerHTML = '<div class="car-picture"><span class="car-category"></span><div class="car-photo" role="img"></div><span class="car-year"></span></div><div class="car-body"><h3></h3><div class="car-specs"><span>◉ Автомат</span><span>♧ 5 мест</span><span class="fuel"></span></div><div class="car-bottom"><div><strong></strong><small> / сутки</small></div><button class="select-car" type="button">Выбрать ↗</button></div></div>';
+      card.innerHTML = '<div class="car-picture"><span class="car-category"></span><div class="car-photo" role="img"></div><span class="car-year"></span></div><div class="car-body"><h3></h3><div class="car-specs"><span>◉ Автомат</span><span>♧ 5 мест</span><span class="fuel"></span></div><div class="car-bottom"><div><strong></strong><small> / сутки · пример</small></div><button class="select-car" type="button">Пример расчёта ↗</button></div></div>';
       const photo = card.querySelector('.car-photo');
       if (['rio', 'solaris', 'k5', 'camry', 'seltos', 'tugella'].includes(car.id)) photo.classList.add('car-photo-' + car.id);
       photo.setAttribute('aria-label', 'Сгенерированное изображение ' + car.name);

@@ -1,4 +1,6 @@
 """Read-only teaching site: no customer database, sessions or submission routes."""
+import json
+from pathlib import Path
 from flask import Flask, jsonify, redirect, render_template, request
 
 NOTICE = "Учебный демонстрационный проект. Реальные заказы и платежи не принимаются. Не вводите персональные данные" 
@@ -15,10 +17,15 @@ def create_study_app(config, cars):
         app.config.update(config)
     app.config.update(STUDY_DEMO=True, MAX_CONTENT_LENGTH=32768)
     public_cars = [{k: v for k, v in car.items() if k not in ("plate", "vin")} for car in cars]
+    # Only explicitly approved public owner details belong in this file.
+    owner_path = Path(__file__).parent / "site_owner.json"
+    owner = json.loads(owner_path.read_text(encoding="utf-8")) if owner_path.exists() else {}
+    if not all(isinstance(owner.get(key), str) and owner[key].strip() for key in ("name", "location", "address", "email")):
+        owner = None
 
     @app.context_processor
     def study_context():
-        return {"study_notice": NOTICE, "profiles": PROFILES, "public_cars": public_cars}
+        return {"study_notice": NOTICE, "profiles": PROFILES, "public_cars": public_cars, "site_owner": owner}
 
     @app.before_request
     def reject_submissions():
