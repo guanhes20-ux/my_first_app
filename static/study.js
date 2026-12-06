@@ -8,7 +8,6 @@ if (catalogData) {
   const grid = document.querySelector('#cars');
   const dialog = document.querySelector('#study-booking-dialog');
   const period = document.querySelector('#study-period');
-  const client = document.querySelector('#study-client');
   const result = document.querySelector('#study-booking-result');
   let selected;
   function calculate() {
@@ -17,6 +16,7 @@ if (catalogData) {
     document.querySelector('#study-duration').textContent = days + ' сут. × ' + money(selected.price);
     document.querySelector('#study-total').textContent = money(days * selected.price);
     result.classList.add('hidden');
+    document.querySelector('#study-telegram-link').href = 'https://t.me/Renta_Car_777_bot?start=rent_' + selected.id + '_' + period.value;
   }
   function choose(car) {
     selected = car;
@@ -53,30 +53,11 @@ if (catalogData) {
     render(button.dataset.filter);
   }));
   period.addEventListener('change', calculate);
-  client.addEventListener('change', () => result.classList.add('hidden'));
   document.querySelector('#study-close-dialog').addEventListener('click', () => dialog.close());
   document.querySelector('#study-booking-form').addEventListener('submit', event => {
     event.preventDefault();
-    result.textContent = 'Результат расчёта: ' + client.selectedOptions[0].textContent + ', ' + selected.name + ', ' + period.value + ' сут., ' + money(selected.price * Number(period.value)) + '. Реальное бронирование не создано. Данные на сервер не отправлялись.';
+    result.textContent = 'Результат расчёта: ' + selected.name + ', ' + period.value + ' сут., ' + money(selected.price * Number(period.value)) + '. Реальное бронирование не создано. Данные на сервер не отправлялись.';
     result.classList.remove('hidden');
   });
   render();
-}
-const profilesData = document.querySelector('#study-profiles');
-if (profilesData) {
-  const profiles = JSON.parse(profilesData.textContent);
-  const select = document.querySelector('#study-profile');
-  const result = document.querySelector('#application-result');
-  select.addEventListener('change', () => {
-    const profile = profiles.find(item => item.id === select.value);
-    document.querySelector('#profile-name').textContent = profile.name;
-    document.querySelector('#profile-document').textContent = profile.document;
-    document.querySelector('#profile-address').textContent = profile.address;
-    result.classList.add('hidden');
-  });
-  document.querySelector('#study-application').addEventListener('submit', event => {
-    event.preventDefault();
-    result.textContent = 'Анкета ' + select.selectedOptions[0].textContent + ' показана. Анкета не отправлялась; записи в базе не создавались.';
-    result.classList.remove('hidden');
-  });
 }

@@ -1,6 +1,7 @@
 > Public deployment now defaults to a read-only study demo (`STUDY_DEMO=true`).
 > Only fixed synthetic profiles are shown; real bookings, registration, customer
-> database access and document exports are disabled. See [study mode](docs/STUDY_DEMO.md).
+> database access and document exports are disabled. The Telegram webhook now offers
+> a consent-first license sample form using only fixed values; see docs/TELEGRAM_LICENSE.md. See [study mode](docs/STUDY_DEMO.md).
 > The rental/Telegram instructions below describe the retained legacy workflow,
 > which is disabled in the public study deployment.
 

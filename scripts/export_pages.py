@@ -13,6 +13,7 @@ def static_links(html):
     return (html.replace('href="/#', 'href="./#')
         .replace('href="/"', 'href="./"')
         .replace('href="/privacy"', 'href="./privacy.html"')
+        .replace('href="/about"', 'href="./about.html"')
         .replace('href="/demo/application"', 'href="./application.html"')
         .replace('href="/admin/login"', 'href="./accounts.html"')
         .replace('href="/admin?', 'href="./demo.html?')
@@ -30,7 +31,7 @@ def main():
     (OUT / "static" / "cars.json").write_text(json.dumps(public_cars, ensure_ascii=False), encoding="utf-8")
     app = create_app({"TESTING": True, "STUDY_DEMO": True})
     client = app.test_client()
-    for path, filename in [("/", "index.html"), ("/privacy", "privacy.html"),
+    for path, filename in [("/", "index.html"), ("/privacy", "privacy.html"), ("/about", "about.html"),
                            ("/admin", "demo.html"), ("/admin/login", "accounts.html"),
                            ("/demo/application", "application.html")]:
         response = client.get(path)

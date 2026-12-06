@@ -1,0 +1,7 @@
+{
+  "name": "Иванов Иван Иванович",
+  "location": "Вымышленный город",
+  "address": "000000, Вымышленный город, Примерная улица, дом 1",
+  "email": "owner@example.invalid",
+  "is_example": true
+}

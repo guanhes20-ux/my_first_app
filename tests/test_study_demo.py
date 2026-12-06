@@ -22,7 +22,7 @@ def test_study_default_never_opens_existing_customer_database(tmp_path, monkeypa
 
 
 @pytest.mark.parametrize("path", ["/api/bookings", "/application/old-token", "/admin/login",
-                                      "/register", "/admin/demo-1/delete", "/telegram/webhook"])
+                                      "/register", "/admin/demo-1/delete"])
 def test_old_submission_paths_reject_without_parsing_body(path, monkeypatch):
     from flask import Request
     monkeypatch.setattr(Request, "get_json", lambda *a, **k: pytest.fail("Parsed request body"))
@@ -40,7 +40,6 @@ def test_only_fixed_choices_and_no_legacy_exports():
     for path in ["/", "/demo/application", "/admin/login"]:
         html = client.get(path).get_data(as_text=True)
         assert "<input" not in html and "<textarea" not in html
-        assert "t.me/" not in html
         assert "form-action 'none'" in client.get(path).headers["Content-Security-Policy"]
     assert client.get("/admin/report.xlsx").status_code == 404
     assert client.get("/admin/old-id/contract.docx").status_code == 404
