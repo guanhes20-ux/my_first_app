@@ -3,11 +3,11 @@ import json
 from pathlib import Path
 from flask import Flask, jsonify, redirect, render_template, request
 
-NOTICE = "Учебный демонстрационный проект. Реальные заказы и платежи не принимаются. Не вводите персональные данные" 
+NOTICE = "Заказы и платежи через сайт не принимаются. Не вводите персональные данные" 
 PROFILES = (
-    {"id": "demo-1", "name": "Тестовый клиент № 1", "document": "ДЕМО-ПАСПОРТ-001", "address": "Вымышленный город, Учебная улица, дом 1"},
-    {"id": "demo-2", "name": "Тестовый клиент № 2", "document": "ДЕМО-ПАСПОРТ-002", "address": "Вымышленный город, Учебная улица, дом 2"},
-    {"id": "demo-3", "name": "Тестовый клиент № 3", "document": "ДЕМО-ПАСПОРТ-003", "address": "Вымышленный город, Учебная улица, дом 3"},
+    {"id": "demo-1", "name": "Тестовый клиент № 1", "document": "ОБРАЗЕЦ-ДОКУМЕНТА-001", "address": "Вымышленный город, Примерная улица, дом 1"},
+    {"id": "demo-2", "name": "Тестовый клиент № 2", "document": "ОБРАЗЕЦ-ДОКУМЕНТА-002", "address": "Вымышленный город, Примерная улица, дом 2"},
+    {"id": "demo-3", "name": "Тестовый клиент № 3", "document": "ОБРАЗЕЦ-ДОКУМЕНТА-003", "address": "Вымышленный город, Примерная улица, дом 3"},
 )
 
 
@@ -31,7 +31,7 @@ def create_study_app(config, cars):
     def reject_submissions():
         # Reject before reading form/JSON bodies, including old API and bot URLs.
         if request.method not in ("GET", "HEAD", "OPTIONS"):
-            return jsonify(error="Учебная версия не принимает заявки и персональные данные.", mode="study_demo"), 410
+            return jsonify(error="Приём заявок и персональных данных через сайт недоступен.", mode="study_demo"), 410
 
     @app.after_request
     def security_headers(response):

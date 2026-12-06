@@ -57,7 +57,7 @@ if (catalogData) {
   document.querySelector('#study-close-dialog').addEventListener('click', () => dialog.close());
   document.querySelector('#study-booking-form').addEventListener('submit', event => {
     event.preventDefault();
-    result.textContent = 'Демонстрация готова: ' + client.selectedOptions[0].textContent + ', ' + selected.name + ', ' + period.value + ' сут., ' + money(selected.price * Number(period.value)) + '. Реальное бронирование не создано. Данные на сервер не отправлялись.';
+    result.textContent = 'Результат расчёта: ' + client.selectedOptions[0].textContent + ', ' + selected.name + ', ' + period.value + ' сут., ' + money(selected.price * Number(period.value)) + '. Реальное бронирование не создано. Данные на сервер не отправлялись.';
     result.classList.remove('hidden');
   });
   render();
@@ -76,7 +76,7 @@ if (profilesData) {
   });
   document.querySelector('#study-application').addEventListener('submit', event => {
     event.preventDefault();
-    result.textContent = 'Учебная анкета ' + select.selectedOptions[0].textContent + ' показана. Анкета не отправлялась; записи в базе не создавались.';
+    result.textContent = 'Анкета ' + select.selectedOptions[0].textContent + ' показана. Анкета не отправлялась; записи в базе не создавались.';
     result.classList.remove('hidden');
   });
 }

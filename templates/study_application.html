@@ -1,8 +1,8 @@
 {% extends "study_base.html" %}{% block content %}
-<main class="narrow"><div class="eyebrow">ТЕСТОВЫЙ СЦЕНАРИЙ</div><h1>Готовая анкета.</h1><p>Выберите вымышленного клиента. Все сведения заданы заранее; ввод своих данных недоступен.</p>
+<main class="narrow"><div class="eyebrow">ПРИМЕР АНКЕТЫ</div><h1>Готовая анкета.</h1><p>Выберите вымышленного клиента. Все сведения заданы заранее; ввод своих данных недоступен.</p>
 <form class="study-form" id="study-application"><label>Тестовый клиент<select id="study-profile">{% for p in profiles %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
 <dl class="study-details"><dt>Клиент</dt><dd id="profile-name">{{ profiles[0].name }}</dd><dt>Условный документ</dt><dd id="profile-document">{{ profiles[0].document }}</dd><dt>Вымышленный адрес</dt><dd id="profile-address">{{ profiles[0].address }}</dd></dl>
-<button class="button" type="submit">Показать результат демонстрации ↗</button><p id="application-result" class="notice hidden" role="status"></p></form>
+<button class="button" type="submit">Показать результат ↗</button><p id="application-result" class="notice hidden" role="status"></p></form>
 <a class="text-link" href="/admin/login">Посмотреть тестовые заявки ↗</a></main>
 <script id="study-profiles" type="application/json">{{ profiles | tojson }}</script>
 {% endblock %}{% block scripts %}<script src="/static/study.js" defer></script>{% endblock %}
