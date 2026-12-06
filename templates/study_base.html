@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Учебный демонстрационный проект аренды автомобилей. Только вымышленные клиенты и тестовые сценарии.">
+<title>{% block title %}Renta · Учебная демонстрация{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css?v=study-20261206"><link rel="stylesheet" href="/static/hero-title-coral.css"><link rel="stylesheet" href="/static/study.css">
+</head><body>
+<aside class="study-banner" aria-label="Учебный проект"><strong>{{ study_notice }}.</strong></aside>
+<header class="header"><a class="logo" href="/">renta<span>•</span><small>УЧЕБНАЯ ВЕРСИЯ</small></a><nav><a href="/#fleet">Автопарк</a><a href="/demo/application">Тестовая анкета</a><a href="/admin/login">Демо-кабинет</a></nav><a class="nav-button" href="/#fleet">Выбрать авто ↗</a></header>
+{% block content %}{% endblock %}
+<footer><a class="logo" href="/">renta<span>•</span></a><p>Учебные сценарии. Вымышленные клиенты.</p><a href="/privacy">О демонстрации</a><a href="/admin/login">Демонстрационные учетные записи ↗</a><small>{{ study_notice }}.</small></footer>
+{% block scripts %}{% endblock %}</body></html>

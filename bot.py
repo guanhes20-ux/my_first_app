@@ -6,6 +6,8 @@ from app import create_app, now
 import secrets
 
 def handle(app, message, send):
+    if app.config.get("STUDY_DEMO"):
+        return
     uid = message.get("from",{}).get("id")
     chat = message.get("chat",{})
     if chat.get("type") != "private" or chat.get("id") != uid or not uid:
@@ -44,6 +46,8 @@ def handle(app, message, send):
 
 def main():
     app = create_app()
+    if app.config.get("STUDY_DEMO"):
+        raise SystemExit("Telegram polling is disabled in the read-only study demo")
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
         raise SystemExit("Set TELEGRAM_BOT_TOKEN after rotating it with BotFather")

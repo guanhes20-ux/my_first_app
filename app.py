@@ -19,6 +19,12 @@ def now():
     return datetime.now(TZ)
 
 def create_app(config=None):
+    # The public deployment is a read-only study demo by default. This branch
+    # deliberately runs before secrets, database access and Telegram setup.
+    study_demo = (config or {}).get("STUDY_DEMO", os.environ.get("STUDY_DEMO", "true"))
+    if str(study_demo).lower() == "true":
+        from study_demo import create_study_app
+        return create_study_app(config, CARS)
     app = Flask(__name__)
     app.config.update(SECRET_KEY=os.environ.get("APP_SECRET"), DATA_KEY=os.environ.get("DATA_KEY"),
         ADMIN_PASSWORD=os.environ.get("ADMIN_PASSWORD", ""), PUBLIC_URL=os.environ.get("PUBLIC_URL", "http://localhost:8000").rstrip("/"),

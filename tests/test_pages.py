@@ -14,11 +14,11 @@ def test_public_export_has_relative_assets_and_no_private_data():
         assert not url.scheme and not url.netloc
         assert url.path.startswith("./static/")
         assert (OUT / url.path).is_file()
-    assert 'src="./static/app.js"' in html
+    assert 'src="./static/study.js"' in html
     assert 'href="/' not in html
     assert 'src="/' not in html
     assert "{{" not in html and "{%" not in html
-    cars=json.loads((OUT/"static/cars.json").read_text())
+    cars=json.loads((OUT/"static/cars.json").read_text(encoding="utf-8"))
     assert len(cars)==6
     assert all("vin" not in car and "plate" not in car for car in cars)
     assert not list(OUT.rglob("*.sqlite*"))

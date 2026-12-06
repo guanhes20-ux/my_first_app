@@ -7,7 +7,7 @@ from railway_webhook import webhook_secret
 @pytest.fixture()
 def webapp(tmp_path, monkeypatch):
     monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "test-only")
-    return create_app({"TESTING": True, "SECRET_KEY": "x" * 40,
+    return create_app({"TESTING": True, "STUDY_DEMO": False, "SECRET_KEY": "x" * 40,
                        "DATA_KEY": Fernet.generate_key(), "ADMIN_PASSWORD": "test-password-123456789",
                        "DATA_DIR": str(tmp_path), "DEMO_MODE": True})
 

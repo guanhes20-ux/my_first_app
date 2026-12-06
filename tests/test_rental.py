@@ -9,7 +9,7 @@ from bot import handle
 
 @pytest.fixture()
 def app(tmp_path):
-    return create_app({"TESTING":True,"SECRET_KEY":"x"*40,"DATA_KEY":Fernet.generate_key(),
+    return create_app({"TESTING":True,"STUDY_DEMO":False,"SECRET_KEY":"x"*40,"DATA_KEY":Fernet.generate_key(),
         "ADMIN_PASSWORD":"test-password-123456789","DATA_DIR":str(tmp_path),"DEMO_MODE":True,
         "PUBLIC_URL":"https://example.test"})
 

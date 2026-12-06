@@ -1,3 +1,9 @@
+> Public deployment now defaults to a read-only study demo (`STUDY_DEMO=true`).
+> Only fixed synthetic profiles are shown; real bookings, registration, customer
+> database access and document exports are disabled. See [study mode](docs/STUDY_DEMO.md).
+> The rental/Telegram instructions below describe the retained legacy workflow,
+> which is disabled in the public study deployment.
+
 # Renta • прокат автомобилей в Калининграде
 
 Учебный проект: Flask + SQLite + Telegram Bot API, интерфейс на HTML/CSS/JS, без сборки Node.

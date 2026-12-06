@@ -1,0 +1,79 @@
+"""Read-only teaching site: no customer database, sessions or submission routes."""
+from flask import Flask, jsonify, redirect, render_template, request
+
+NOTICE = "Учебный демонстрационный проект. Реальные заказы и платежи не принимаются. Не вводите персональные данные" 
+PROFILES = (
+    {"id": "demo-1", "name": "Тестовый клиент № 1", "document": "ДЕМО-ПАСПОРТ-001", "address": "Вымышленный город, Учебная улица, дом 1"},
+    {"id": "demo-2", "name": "Тестовый клиент № 2", "document": "ДЕМО-ПАСПОРТ-002", "address": "Вымышленный город, Учебная улица, дом 2"},
+    {"id": "demo-3", "name": "Тестовый клиент № 3", "document": "ДЕМО-ПАСПОРТ-003", "address": "Вымышленный город, Учебная улица, дом 3"},
+)
+
+
+def create_study_app(config, cars):
+    app = Flask(__name__)
+    if config:
+        app.config.update(config)
+    app.config.update(STUDY_DEMO=True, MAX_CONTENT_LENGTH=32768)
+    public_cars = [{k: v for k, v in car.items() if k not in ("plate", "vin")} for car in cars]
+
+    @app.context_processor
+    def study_context():
+        return {"study_notice": NOTICE, "profiles": PROFILES, "public_cars": public_cars}
+
+    @app.before_request
+    def reject_submissions():
+        # Reject before reading form/JSON bodies, including old API and bot URLs.
+        if request.method not in ("GET", "HEAD", "OPTIONS"):
+            return jsonify(error="Учебная версия не принимает заявки и персональные данные.", mode="study_demo"), 410
+
+    @app.after_request
+    def security_headers(response):
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Renta-Mode"] = "study-demo"
+        return response
+
+    @app.get("/")
+    def index():
+        return render_template("study_index.html")
+
+    @app.get("/api/cars")
+    def catalog():
+        return jsonify(public_cars)
+
+    @app.get("/demo/application")
+    def application():
+        return render_template("study_application.html")
+
+    @app.get("/application/<path:token>")
+    def retired_application(token):
+        return redirect("/demo/application")
+
+    @app.get("/admin/login")
+    def accounts():
+        return render_template("study_accounts.html")
+
+    @app.get("/admin")
+    def dashboard():
+        records = [dict(profile=profile, car=public_cars[i], days=i + 1,
+                        total=public_cars[i]["price"] * (i + 1), status=("На проверке", "Подтверждена", "Завершена")[i])
+                   for i, profile in enumerate(PROFILES)]
+        return render_template("study_admin.html", records=records)
+
+    @app.get("/privacy")
+    def information():
+        return render_template("study_information.html")
+
+    @app.get("/healthz")
+    def health():
+        return jsonify(status="ok", mode="study_demo", customer_database="disabled")
+
+    @app.errorhandler(404)
+    @app.errorhandler(405)
+    @app.errorhandler(413)
+    def unavailable(error):
+        return render_template("study_information.html"), error.code
+
+    return app
