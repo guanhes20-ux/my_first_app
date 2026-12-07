@@ -6,6 +6,12 @@
   <p>Анкета в Telegram предлагает готовые образцы номера, дат и категории удостоверения. При запуске бот получит идентификатор чата для ответа.</p>
   <p><a class="text-link" href="/data-policy">Политика обработки персональных данных</a></p>
   <p><a class="text-link" href="/privacy">Согласие на обработку персональных данных</a></p>
-  <a class="button" href="{{ bot_url }}" rel="noreferrer">Открыть анкету в Telegram ↗</a>
+  <label class="check" for="study-consent-read">
+    <input id="study-consent-read" type="checkbox" autocomplete="off">
+    Я ознакомился с текстом согласия на обработку персональных данных.
+  </label>
+  <button class="button" id="study-open-telegram" type="button" data-bot-url="{{ bot_url }}" disabled>Открыть анкету в Telegram ↗</button>
+  <noscript><p>Для перехода в Telegram включите JavaScript.</p></noscript>
 </main>
 {% endblock %}
+{% block scripts %}<script src="/static/study.js" defer></script>{% endblock %}

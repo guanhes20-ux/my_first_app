@@ -6,3 +6,8 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+
+#study-open-telegram:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

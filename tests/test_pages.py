@@ -26,6 +26,10 @@ def test_public_export_has_relative_assets_and_no_private_data():
     assert (OUT/"privacy.html").exists()
     assert (OUT/"data-policy.html").exists()
     assert 'href="./data-policy.html"' in html
+    assert 'id="study-application-link" href="./application.html"' in html
+    application = (OUT/"application.html").read_text(encoding="utf-8")
+    assert 'id="study-consent-read" type="checkbox"' in application
+    assert 'src="./static/study.js"' in application
     assert 'href="https://voyadger.online/admin/login"' in html
     assert not (OUT/"demo.html").exists()
     assert not (OUT/"accounts.html").exists()

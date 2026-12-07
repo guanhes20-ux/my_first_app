@@ -38,8 +38,9 @@ def test_only_fixed_choices_and_no_legacy_exports():
     assert client.get("/application/old-token").location == "/demo/application"
     for path in ["/", "/demo/application"]:
         html = client.get(path).get_data(as_text=True)
-        assert "<input" not in html and "<textarea" not in html
+        assert not re.search(r'<input(?![^>]*type="checkbox")|<textarea', html)
         assert "form-action 'none'" in client.get(path).headers["Content-Security-Policy"]
+    assert 'id="study-application-link" href="/demo/application"' in client.get("/").get_data(as_text=True)
     assert client.get("/admin/report.xlsx").status_code == 404
     assert client.get("/admin/old-id/contract.docx").status_code == 404
     health = client.get("/healthz").json

@@ -77,14 +77,19 @@ def test_only_consent_page_mentions_education_and_owner_is_explicit_example():
     policy = client.get("/data-policy").get_data(as_text=True)
     assert "<h1>Политика обработки персональных данных</h1>" in policy
     application = client.get("/demo/application").get_data(as_text=True)
-    assert application.index('href="/data-policy"') < application.index('href="https://t.me/')
+    assert application.index('href="/data-policy"') < application.index('id="study-open-telegram"')
+    assert application.index('href="/privacy"') < application.index('id="study-consent-read"')
+    assert 'id="study-consent-read" type="checkbox" autocomplete="off"' in application
+    assert 'data-bot-url="https://t.me/Renta_Car_777_bot" disabled' in application
+    assert 'href="https://t.me/' not in application
     for path in ["/", "/about", "/data-policy", "/demo/application", "/admin/login", "/not-found"]:
         response = client.get(path)
         html = response.get_data(as_text=True)
         assert "учеб" not in html.lower()
         assert "Пример реквизитов" in html
         assert "mailto:owner@example.invalid" not in html
-        assert "<input" not in html and "<textarea" not in html
+        if path != "/demo/application":
+            assert "<input" not in html and "<textarea" not in html
 
 
 def test_catalog_webhook_authentication_and_duplicate_delivery(monkeypatch):

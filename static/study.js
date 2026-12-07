@@ -1,6 +1,5 @@
 'use strict';
-// All choices come from synthetic fixtures. This file sends no requests,
-// writes no cookies/storage and never creates a server-side booking.
+// The calculator and acknowledgment run in the browser without a booking.
 const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
 const catalogData = document.querySelector('#study-cars');
 if (catalogData) {
@@ -9,6 +8,8 @@ if (catalogData) {
   const dialog = document.querySelector('#study-booking-dialog');
   const period = document.querySelector('#study-period');
   const result = document.querySelector('#study-booking-result');
+  const applicationLink = document.querySelector('#study-application-link');
+  const applicationUrl = new URL(applicationLink.href);
   let selected;
   function calculate() {
     if (!selected) return;
@@ -16,7 +17,8 @@ if (catalogData) {
     document.querySelector('#study-duration').textContent = days + ' сут. × ' + money(selected.price);
     document.querySelector('#study-total').textContent = money(days * selected.price);
     result.classList.add('hidden');
-    document.querySelector('#study-telegram-link').href = 'https://t.me/Renta_Car_777_bot?start=rent_' + selected.id + '_' + period.value;
+    applicationUrl.hash = 'rent_' + selected.id + '_' + period.value;
+    applicationLink.href = applicationUrl.href;
   }
   function choose(car) {
     selected = car;
@@ -60,4 +62,30 @@ if (catalogData) {
     result.classList.remove('hidden');
   });
   render();
+}
+
+const consentRead = document.querySelector('#study-consent-read');
+if (consentRead) {
+  const openTelegram = document.querySelector('#study-open-telegram');
+
+  function resetAcknowledgment() {
+    consentRead.checked = false;
+    openTelegram.disabled = true;
+  }
+
+  resetAcknowledgment();
+  window.addEventListener('pageshow', resetAcknowledgment);
+  consentRead.addEventListener('change', () => {
+    openTelegram.disabled = !consentRead.checked;
+  });
+  openTelegram.addEventListener('click', () => {
+    if (!consentRead.checked) return;
+
+    const botUrl = new URL(openTelegram.dataset.botUrl);
+    const selection = window.location.hash.slice(1);
+    if (/^rent_[a-z0-9]+_[137]$/.test(selection)) {
+      botUrl.searchParams.set('start', selection);
+    }
+    window.location.assign(botUrl.href);
+  });
 }
