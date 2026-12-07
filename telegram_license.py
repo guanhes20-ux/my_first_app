@@ -49,8 +49,9 @@ class LicenseSamples:
     def _prompt(self, session):
         phase = session["phase"]
         if phase == "consent":
-            return ("Анкета водительского удостоверения. Перед заполнением ознакомьтесь с условиями: "
-                    + self.public_url + "/privacy\n"
+            return ("Анкета водительского удостоверения.\n"
+                    + "Политика обработки персональных данных: " + self.public_url + "/data-policy\n"
+                    + "Согласие на обработку данных: " + self.public_url + "/privacy\n"
                     "Нажимая «" + AGREE + "», вы подтверждаете отдельное согласие на обработку сведений этой анкеты. "
                     "Доступны только готовые образцы. Не отправляйте свои документы и фотографии.",
                     keyboard(AGREE, DECLINE))

@@ -15,6 +15,7 @@ def test_consent_then_allowlisted_license_only():
     send = lambda *args: sent.append(args)
     wizard.handle(message("/start rent_rio_3"), send)
     assert wizard.sessions[123]["phase"] == "consent"
+    assert "https://example.test/data-policy" in sent[-1][1]
     assert "https://example.test/privacy" in sent[-1][1]
     assert "number" not in wizard.sessions[123]["license"]
     wizard.handle(message(FIELDS[0][2]), send)
@@ -73,7 +74,11 @@ def test_only_consent_page_mentions_education_and_owner_is_explicit_example():
     client = app.test_client()
     consent = client.get("/privacy").get_data(as_text=True)
     assert "Это учебный проект" in consent
-    for path in ["/", "/about", "/demo/application", "/admin/login", "/not-found"]:
+    policy = client.get("/data-policy").get_data(as_text=True)
+    assert "<h1>Политика обработки персональных данных</h1>" in policy
+    application = client.get("/demo/application").get_data(as_text=True)
+    assert application.index('href="/data-policy"') < application.index('href="https://t.me/')
+    for path in ["/", "/about", "/data-policy", "/demo/application", "/admin/login", "/not-found"]:
         response = client.get(path)
         html = response.get_data(as_text=True)
         assert "учеб" not in html.lower()

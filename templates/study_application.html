@@ -1,1 +1,11 @@
-{% extends "study_base.html" %}{% block content %}<main class="narrow"><div class="eyebrow">АНКЕТА</div><h1>Водительское удостоверение.</h1><p>Заполнение выполняется в Telegram-боте. На сайте нет полей для имени, телефона или реквизитов документов.</p><p>В боте доступны готовые образцы номера, дат выдачи и окончания действия, категории удостоверения. Произвольный ввод и загрузка фотографий недоступны.</p><a class="button" href="{{ bot_url }}" rel="noreferrer">Открыть анкету в Telegram ↗</a><p><a class="text-link" href="/privacy">Согласие на обработку персональных данных</a></p></main>{% endblock %}
+{% extends "study_base.html" %}
+{% block title %}Анкета водительского удостоверения · Рента{% endblock %}
+{% block content %}
+<main class="narrow">
+  <h1>Анкета водительского удостоверения</h1>
+  <p>Анкета в Telegram предлагает готовые образцы номера, дат и категории удостоверения. При запуске бот получит идентификатор чата для ответа.</p>
+  <p><a class="text-link" href="/data-policy">Политика обработки персональных данных</a></p>
+  <p><a class="text-link" href="/privacy">Согласие на обработку персональных данных</a></p>
+  <a class="button" href="{{ bot_url }}" rel="noreferrer">Открыть анкету в Telegram ↗</a>
+</main>
+{% endblock %}

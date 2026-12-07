@@ -24,6 +24,8 @@ def test_public_export_has_relative_assets_and_no_private_data():
     assert not list(OUT.rglob("*.sqlite*"))
     assert not list(OUT.rglob(".env"))
     assert (OUT/"privacy.html").exists()
+    assert (OUT/"data-policy.html").exists()
+    assert 'href="./data-policy.html"' in html
     assert 'href="https://voyadger.online/admin/login"' in html
     assert not (OUT/"demo.html").exists()
     assert not (OUT/"accounts.html").exists()

@@ -146,6 +146,10 @@ def create_study_app(config, cars):
     def consent():
         return render_template("study_consent.html")
 
+    @app.get("/data-policy")
+    def data_policy():
+        return render_template("study_data_policy.html")
+
     @app.get("/about")
     def information():
         return render_template("study_information.html")
